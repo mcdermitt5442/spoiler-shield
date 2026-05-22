@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spoiler Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">Spoiler Shield</span>
+    </div>
+    <div class="header-controls">
+      <button id="pauseBtn" class="btn-pause" title="Pause protection for 30 minutes">⏸ Pause</button>
+      <label class="toggle-wrap" title="Enable / disable Spoiler Shield">
+        <input type="checkbox" id="masterToggle" />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Pause countdown banner (hidden unless paused) -->
+  <div id="pauseBanner" class="pause-banner" hidden>
+    <span class="pause-icon">⏸</span>
+    <span id="pauseCountdown">Paused — 30:00 remaining</span>
+    <button id="resumeBtn" class="btn-resume">Resume</button>
+  </div>
+
+  <div id="mainContent">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="shows">Shows &amp; Topics</button>
+      <button class="tab" data-tab="keywords">Keywords</button>
+    </div>
+
+    <!-- Shows tab -->
+    <div id="tab-shows" class="tab-panel active">
+      <p class="hint">Add a show and Spoiler Shield auto-hides character names, actor names, and related terms.</p>
+
+      <div class="add-row">
+        <input type="text" id="showInput" placeholder="e.g. The Boys, Severance…" autocomplete="off" />
+        <button id="addShowBtn" class="btn-primary">Add</button>
+      </div>
+
+      <ul id="showList" class="item-list"></ul>
+
+      <div id="showEmpty" class="empty-state" hidden>
+        <span>No shows added yet.</span>
+      </div>
+    </div>
+
+    <!-- Keywords tab -->
+    <div id="tab-keywords" class="tab-panel" hidden>
+      <p class="hint">Exact words or phrases to hide anywhere — regardless of show. Tip: right-click any selected text on a page to add it instantly.</p>
+
+      <div class="add-row">
+        <input type="text" id="keywordInput" placeholder="e.g. dies, season finale…" autocomplete="off" />
+        <button id="addKeywordBtn" class="btn-primary">Add</button>
+      </div>
+
+      <ul id="keywordList" class="item-list"></ul>
+
+      <div id="keywordEmpty" class="empty-state" hidden>
+        <span>No keywords added yet.</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-note">Hover over blurred content to reveal it</span>
+    <div class="footer-actions">
+      <button id="exportBtn" class="btn-link" title="Export your shows and keywords as a JSON file">Export</button>
+      <span class="footer-sep">·</span>
+      <button id="importBtn" class="btn-link" title="Import a previously exported JSON file">Import</button>
+      <input type="file" id="importFile" accept=".json" hidden />
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

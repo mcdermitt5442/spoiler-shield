@@ -1,0 +1,336 @@
+/* ── Spoiler Shield Popup ── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #18181b;
+  --surface: #27272a;
+  --surface2: #3f3f46;
+  --border: #3f3f46;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-dim: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --green: #22c55e;
+  --green-dim: rgba(34, 197, 94, 0.15);
+  --radius: 8px;
+  --radius-sm: 5px;
+}
+
+html { font-size: 14px; }
+
+body {
+  width: 340px;
+  min-height: 200px;
+  max-height: 560px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.4;
+}
+
+/* ─── Header ─────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  gap: 8px;
+}
+
+.logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.logo-icon { font-size: 18px; }
+.logo-text { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+
+.header-controls { display: flex; align-items: center; gap: 8px; }
+
+/* Pause button */
+.btn-pause {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.btn-pause:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+/* Toggle switch */
+.toggle-wrap { display: flex; align-items: center; cursor: pointer; }
+.toggle-wrap input { display: none; }
+.toggle-track {
+  width: 36px; height: 20px;
+  background: var(--surface2);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s;
+}
+.toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s, background 0.2s;
+}
+.toggle-wrap input:checked + .toggle-track { background: var(--accent); }
+.toggle-wrap input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+/* ─── Pause banner ────────────────────── */
+.pause-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 12px;
+  color: var(--accent);
+}
+.pause-banner[hidden] { display: none; }
+.pause-icon { font-size: 13px; flex-shrink: 0; }
+#pauseCountdown { flex: 1; font-weight: 500; }
+
+.btn-resume {
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  color: #000;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.btn-resume:hover { opacity: 0.85; }
+
+/* ─── Main content ────────────────────── */
+#mainContent {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* ─── Tabs ────────────────────────────── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 0 4px;
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 4px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ─── Tab panel ───────────────────────── */
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  overflow-y: auto;
+  flex: 1;
+  gap: 8px;
+}
+.tab-panel[hidden] { display: none; }
+
+.hint { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ─── Add row ─────────────────────────── */
+.add-row { display: flex; gap: 6px; }
+
+.add-row input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 6px 9px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.add-row input:focus { border-color: var(--accent); }
+.add-row input::placeholder { color: var(--text-muted); }
+.add-row input.error { border-color: var(--danger); }
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:active { opacity: 0.7; }
+
+/* ─── Item list ───────────────────────── */
+.item-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+/* Watched state */
+.item-watched {
+  background: rgba(34, 197, 94, 0.05);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+.item-watched .item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.item-watched-label {
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.item-check {
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.item-check:disabled { cursor: default; opacity: 0.4; }
+
+.item-body { flex: 1; min-width: 0; }
+
+.item-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-related-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.item-related-toggle:hover { color: var(--accent); }
+
+.item-related-edit { display: none; margin-top: 5px; }
+.item-related-edit input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px 6px;
+  outline: none;
+}
+.item-related-edit input:focus { border-color: var(--accent); }
+.item-related-edit.open { display: block; }
+.item-related-hint { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+/* Watched button */
+.btn-watched {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.btn-watched:hover { color: var(--green); border-color: var(--green); background: var(--green-dim); }
+.btn-watched.is-watched {
+  color: var(--green);
+  border-color: rgba(34, 197, 94, 0.3);
+  background: var(--green-dim);
+}
+.btn-watched.is-watched:hover { color: var(--text); border-color: var(--border); background: none; }
+
+.item-del {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.item-del:hover { color: var(--danger); }
+
+/* ─── Empty state ─────────────────────── */
+.empty-state { text-align: center; padding: 18px 0; color: var(--text-muted); font-size: 12px; }
+
+/* ─── Footer ──────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 7px 12px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.footer-note { font-size: 11px; color: var(--text-muted); }
+.footer-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.footer-sep { color: var(--border); font-size: 11px; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+.btn-link:hover { color: var(--accent); }

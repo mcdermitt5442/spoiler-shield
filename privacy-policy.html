@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spoiler Shield — Privacy Policy</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #e4e4e7;
+      line-height: 1.7;
+      padding: 48px 24px 80px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .logo-icon { font-size: 32px; }
+    .logo-text { font-size: 22px; font-weight: 700; color: #fafafa; letter-spacing: -0.02em; }
+    .logo-sub { font-size: 13px; color: #71717a; margin-top: 2px; }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fafafa;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      font-size: 13px;
+      color: #71717a;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fafafa;
+      margin: 36px 0 10px;
+    }
+
+    p { color: #a1a1aa; margin-bottom: 12px; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 12px;
+    }
+    ul li {
+      color: #a1a1aa;
+      padding: 5px 0 5px 20px;
+      position: relative;
+    }
+    ul li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: #f59e0b;
+    }
+
+    .callout {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .callout p {
+      color: #d4a84b;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    a { color: #f59e0b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #27272a;
+      margin: 40px 0;
+    }
+
+    .footer {
+      font-size: 13px;
+      color: #52525b;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <div>
+        <div class="logo-text">Spoiler Shield</div>
+        <div class="logo-sub">Browser Extension</div>
+      </div>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: May 2026</p>
+
+    <div class="callout">
+      <p>Spoiler Shield collects no personal data. Nothing you do with this extension is ever sent anywhere.</p>
+    </div>
+
+    <h2>What data the extension stores</h2>
+    <p>Spoiler Shield stores only the list of shows and keywords you add. This data is saved using Chrome's built-in <code>chrome.storage.sync</code> API, which means it syncs across your own Chrome or Edge profiles — the same way your browser bookmarks do. It is never transmitted to us or any third party.</p>
+
+    <ul>
+      <li>Your shows list and keywords</li>
+      <li>Your enabled/disabled preferences</li>
+      <li>Your pause timer state (stored locally on your device only)</li>
+    </ul>
+
+    <h2>What the extension does not do</h2>
+    <ul>
+      <li>Does not collect browsing history</li>
+      <li>Does not track which spoilers were blocked or on which sites</li>
+      <li>Does not make any network requests to external servers</li>
+      <li>Does not contain analytics or telemetry of any kind</li>
+      <li>Does not display advertisements</li>
+      <li>Does not share any data with third parties</li>
+    </ul>
+
+    <h2>Permissions used</h2>
+    <p>The extension requests the following browser permissions:</p>
+    <ul>
+      <li><strong>storage</strong> — to save your shows and keywords locally</li>
+      <li><strong>activeTab</strong> — to run the spoiler scanner on the page you're viewing</li>
+      <li><strong>contextMenus</strong> — to add the right-click "Block as spoiler" option</li>
+    </ul>
+    <p>No permission is used to read or transmit your personal information.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Spoiler Shield does not knowingly collect any information from anyone, including children under the age of 13.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy is ever updated, the "last updated" date at the top of this page will reflect the change. Given that the extension collects no data, material changes to this policy are unlikely.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy? Reach out at <a href="mailto:brett.mcdermitt@avatarfleet.com">brett.mcdermitt@avatarfleet.com</a>.</p>
+
+    <hr />
+
+    <p class="footer">Spoiler Shield is a free, open browser extension. No accounts, no servers, no tracking — just fewer ruined finales.</p>
+
+  </div>
+</body>
+</html>

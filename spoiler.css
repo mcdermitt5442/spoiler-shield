@@ -1,0 +1,58 @@
+/* ── Spoiler Shield — injected page styles ── */
+
+/* Inline text spoiler blur */
+.spoiler-shield {
+  background-color: #2a2a2a;
+  color: transparent !important;
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: pointer;
+  filter: blur(4px);
+  /* Use will-change to promote to its own GPU layer — prevents repaint flicker */
+  will-change: filter, color;
+  transition: filter 0.2s ease, color 0.2s ease, background-color 0.2s ease, outline-color 0.2s ease;
+  user-select: none;
+  display: inline;
+  pointer-events: auto;
+  /* Force GPU compositing so the transition is handled off the main thread */
+  transform: translateZ(0);
+}
+
+.spoiler-shield:hover,
+.spoiler-shield:focus {
+  color: inherit !important;
+  background-color: rgba(255, 200, 0, 0.15);
+  filter: blur(0);
+  outline: 1px solid rgba(255, 200, 0, 0.4);
+  border-radius: 3px;
+}
+
+/* YouTube (and other card-based layouts) full-card blur */
+.spoiler-card {
+  filter: blur(8px) brightness(0.7) !important;
+  /* will-change + translateZ put the filter on the GPU so it animates cleanly */
+  will-change: filter !important;
+  transform: translateZ(0);
+  transition: filter 0.25s ease !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.spoiler-card:hover {
+  filter: blur(0) brightness(1) !important;
+}
+
+
+/* Standalone image blur (Reddit, IMDb, fan wikis, etc.) */
+.spoiler-img {
+  filter: blur(16px) brightness(0.6) !important;
+  will-change: filter !important;
+  transform: translateZ(0);
+  transition: filter 0.25s ease !important;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.spoiler-img:hover {
+  filter: blur(0) brightness(1) !important;
+}
