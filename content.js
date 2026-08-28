@@ -4,6 +4,25 @@
  * wraps matches in blur spans that reveal on hover.
  */
 
+// ─── Universal spoiler words — always blurred, no show selection required ────
+const ALWAYS_BLUR = [
+  // Death / violence
+  "kills", "killed", "killer",
+  "dies", "died", "death", "deaths",
+  "murders", "murdered",
+  "executed", "execution",
+  "assassinated", "assassin",
+  // Betrayal / twists
+  "betrays", "betrayed", "traitor",
+  "plot twist", "twist ending",
+  // Resurrection / reveals
+  "resurrected", "resurrection",
+  "secret identity", "revealed to be",
+  // Relationship spoilers
+  "pregnant", "pregnancy",
+  "secretly married", "affair",
+];
+
 // ─── Pre-seeded character/actor databases per show ───────────────────────────
 const SHOW_EXPANSIONS = {
   "the boys": [
@@ -164,6 +183,13 @@ chrome.storage.onChanged.addListener((changes, area) => {
 // ─── Keyword list builder ─────────────────────────────────────────────────────
 function buildKeywordList(shows, manualKeywords) {
   const terms = new Set();
+
+  // Universal spoiler words — only active when at least one show is being protected.
+  // If all shows are marked watched (enabled: false), these stay silent too.
+  const hasActiveShow = shows.some((s) => s.enabled);
+  if (hasActiveShow) {
+    ALWAYS_BLUR.forEach((t) => terms.add(t));
+  }
 
   shows.forEach((show) => {
     if (!show.enabled) return;
